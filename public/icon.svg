@@ -1,18 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" fill="none">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#1A263B" />
-      <stop offset="100%" stop-color="#101010" />
+    <radialGradient id="headG" cx="38%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#EDF3FF" />
+      <stop offset="100%" stop-color="#8CA9EE" />
     </radialGradient>
-    <radialGradient id="orbGrad" cx="38%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#69B7FF" />
-      <stop offset="52%" stop-color="#268AFF" />
-      <stop offset="100%" stop-color="#0D47A1" />
+    <radialGradient id="bodyG" cx="42%" cy="24%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#E4EEFF" />
+      <stop offset="100%" stop-color="#92AFF0" />
     </radialGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
-  <circle cx="256" cy="256" r="154" fill="#0B1220" stroke="rgba(220,220,220,0.22)" stroke-width="6" />
-  <circle cx="256" cy="256" r="130" fill="url(#orbGrad)" />
-  <ellipse cx="216" cy="250" rx="18" ry="30" fill="#FFFFFF" />
-  <ellipse cx="296" cy="250" rx="18" ry="30" fill="#FFFFFF" />
+  <rect width="220" height="230" rx="52" fill="#070B14" />
+  <path d="M80 136 C63 136, 56 150, 56 164" stroke="#0E1729" stroke-width="6.5" stroke-linecap="round" />
+  <rect x="46" y="159" width="18" height="27" rx="9" fill="url(#bodyG)" />
+  <path d="M140 136 C158 136, 168 124, 175 110" stroke="#0E1729" stroke-width="6.5" stroke-linecap="round" />
+  <g transform="rotate(34 176 105)">
+    <rect x="167" y="92" width="18" height="26" rx="9" fill="url(#bodyG)" />
+    <rect x="171.5" y="72" width="4" height="11" rx="2" fill="#101B33" />
+    <rect x="177" y="73" width="4" height="10" rx="2" fill="#101B33" />
+  </g>
+  <path d="M78 134 C78 126, 142 126, 142 134 L141 155 C140 176, 126 190, 110 190 C94 190, 80 176, 79 155 Z" fill="url(#bodyG)" />
+  <rect x="107.5" y="27" width="5" height="19" rx="2.5" fill="#0F192E" />
+  <circle cx="110" cy="22" r="8.5" fill="#16233E" />
+  <rect x="44" y="74" width="15" height="34" rx="7.5" fill="#0E1729" />
+  <rect x="161" y="74" width="15" height="34" rx="7.5" fill="#0E1729" />
+  <rect x="52" y="42" width="116" height="88" rx="44" fill="url(#headG)" />
+  <rect x="67" y="55" width="86" height="62" rx="24" fill="#050A14" stroke="#BBD2FF" stroke-opacity="0.45" stroke-width="1.5" />
+  <rect x="88" y="71" width="10" height="22" rx="5" fill="#7AC8FF" />
+  <rect x="122" y="71" width="10" height="22" rx="5" fill="#7AC8FF" />
+  <path d="M102 97 Q110 105 118 97" stroke="#85D4FF" stroke-width="3.6" stroke-linecap="round" />
 </svg>

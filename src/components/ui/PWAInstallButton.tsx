@@ -19,7 +19,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
       <button
         type="button"
         onClick={() => void install()}
-        aria-label="Install Kimi AI App"
+        aria-label="Install Chatbot App"
         className={`inline-flex items-center justify-center gap-2 rounded-full kimi-glass-soft text-[var(--kimi-text-primary)] hover:bg-[var(--kimi-surface-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
           compact ? 'px-3 py-1.5 text-xs' : 'px-3.5 py-2 text-xs font-medium'
         }`}
@@ -45,11 +45,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
         {showGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
             <div className="w-full max-w-sm rounded-2xl kimi-glass-panel p-6 text-left">
-              <h3 className="text-base font-semibold text-[var(--kimi-text-primary)]">Install Kimi AI on iPhone / iPad</h3>
+              <h3 className="text-base font-semibold text-[var(--kimi-text-primary)]">Install Chatbot on iPhone / iPad</h3>
               <ol className="mt-3 space-y-2 text-sm text-[var(--kimi-text-secondary)] list-decimal list-inside">
                 <li>Tap the Share icon in your Safari toolbar.</li>
                 <li>Scroll down and select Add to Home Screen.</li>
-                <li>Tap Add to launch Kimi AI as a standalone app.</li>
+                <li>Tap Add to launch Chatbot as a standalone app.</li>
               </ol>
               <button
                 type="button"

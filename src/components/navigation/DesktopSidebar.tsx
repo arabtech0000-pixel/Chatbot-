@@ -103,12 +103,12 @@ export const DesktopSidebar: React.FC = () => {
             type="button"
             onClick={() => navigate('home')}
             className="flex items-center gap-2.5 text-left focus-visible:outline-none cursor-pointer"
-            aria-label="Kimi AI Home"
+            aria-label="Chatbot Home"
           >
             <AIOrb size={24} />
             {!collapsed && (
               <span className="text-[15px] font-semibold tracking-tight text-[var(--kimi-text-primary)] whitespace-nowrap">
-                Kimi AI
+                Chatbot
               </span>
             )}
           </button>

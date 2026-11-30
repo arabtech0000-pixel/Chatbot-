@@ -26,7 +26,7 @@ export function patchStylesXml(xml) {
   const baseStyleBlock = `    <style name="BaseAppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:background">${DARK_BG}</item>
+        <item name="android:background">@null</item>
         <item name="android:windowBackground">${DARK_BG}</item>
         <item name="android:statusBarColor">${DARK_BG}</item>
         <item name="android:navigationBarColor">${DARK_BG}</item>

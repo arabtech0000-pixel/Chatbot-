@@ -46,7 +46,7 @@ test('exportBlueprintToOBJ generates valid Wavefront OBJ vertices and faces', ()
     ],
   });
 
-  assert.match(obj, /^# Kimi AI 3D Make Export/m);
+  assert.match(obj, /^# Chatbot 3D Make Export/m);
   assert.match(obj, /^o Roof_Slab/m);
   assert.match(obj, /^v -2\.0000 1\.9000 -2\.0000/m);
   assert.match(obj, /^f 1 2 3 4/m);

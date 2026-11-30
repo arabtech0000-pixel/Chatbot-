@@ -111,7 +111,7 @@ const DEFAULT_EXTRAS: WorkspaceExtras = {
   installedPluginIds: ['kimi-workspace-core'],
   remote: {
     paired: false,
-    deviceName: 'Kimi Desktop Companion',
+    deviceName: 'Chatbot Desktop Companion',
   },
   libraryFolders: [],
   trashedFileIds: [],

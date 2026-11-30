@@ -41,11 +41,11 @@ const WorkspaceRouter: React.FC = () => {
       <div className="min-h-[100dvh] w-full kimi-ambient-canvas flex items-center justify-center px-6 pt-safe-bar pb-safe-bar">
         <div className="w-full max-w-sm rounded-3xl kimi-glass-panel p-8 text-center space-y-5">
           <div className="flex justify-center">
-            <AIOrb size={56} />
+            <AIOrb size={78} />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-[var(--kimi-text-primary)]">
-              Sign in to Kimi AI
+              Sign in to Chatbot
             </h1>
             <p className="mt-1.5 text-xs text-[var(--kimi-text-secondary)]">
               Sync conversations, Library files, and projects via Firebase Realtime Database.

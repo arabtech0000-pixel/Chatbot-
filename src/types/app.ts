@@ -130,7 +130,7 @@ export interface UserProfile {
   name: string;
   email: string;
   avatarInitials: string;
-  subscriptionPlan: 'Free' | 'Kimi Plus' | 'Kimi Pro';
+  subscriptionPlan: 'Free' | 'Chatbot Plus' | 'Chatbot Pro';
   subscriptionStatus: string;
 }
 

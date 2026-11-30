@@ -68,7 +68,7 @@ export function sanitizeBlueprintParts(rawParts: unknown): Scene3DPart[] {
  */
 export function exportBlueprintToOBJ(blueprint: Scene3DBlueprint): string {
   const lines: string[] = [
-    `# Kimi AI 3D Make Export`,
+    `# Chatbot 3D Make Export`,
     `# Title: ${blueprint.title}`,
     `# Parts: ${blueprint.parts.length}`,
     '',

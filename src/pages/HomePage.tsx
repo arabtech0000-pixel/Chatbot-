@@ -10,16 +10,16 @@ export const HomePage: React.FC = () => {
   const { user, navigate, setCreateProjectOpen } = useApp();
   const { isMobile, isDesktop } = useViewportTier();
 
-  const greetingText = `Hi, ${user.name}, what would you like to do with Kimi today?`;
+  const greetingText = `Hi, ${user.name}, what would you like to do with Chatbot today?`;
 
   return (
     <div className="flex-1 min-h-0 flex flex-col justify-between px-4 sm:px-6 lg:px-10 overflow-y-auto">
       {/* Upper-Middle Centered Identity & Greeting */}
       <div className="flex-1 flex flex-col items-center justify-center text-center py-4 sm:py-10 min-h-[132px] sm:min-h-[210px]">
-        <AIOrb size={54} />
+        <AIOrb size={isMobile ? 74 : 88} />
 
         <h2
-          className="mt-5 sm:mt-6 max-w-[330px] sm:max-w-[520px] text-[clamp(1.18rem,4.5vw,1.5rem)] font-normal leading-[1.35] tracking-[-0.01em] text-[var(--kimi-text-primary)]"
+          className="mt-3 sm:mt-4 max-w-[330px] sm:max-w-[520px] text-[clamp(1.18rem,4.5vw,1.5rem)] font-normal leading-[1.35] tracking-[-0.01em] text-[var(--kimi-text-primary)]"
           style={{ textWrap: 'balance' }}
         >
           {greetingText}

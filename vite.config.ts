@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Kimi AI',
-          short_name: 'Kimi AI',
+          name: 'Chatbot',
+          short_name: 'Chatbot',
           description: 'Cross-platform dark glassmorphism AI assistant workspace for conversations, projects, 3D creation, presentations, and voice.',
           theme_color: '#101010',
           background_color: '#101010',

@@ -41,9 +41,11 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 platform-tools'
 
       - name: Install Node dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Typecheck & verify pure logic tests
         run: |
@@ -65,7 +67,7 @@ jobs:
         run: npm run build
 
       - name: Install Capacitor Android tooling
-        run: npm install --no-save @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7 @capacitor/status-bar@^7
+        run: npm install --no-save --legacy-peer-deps @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7 @capacitor/status-bar@^7
 
       - name: Generate and configure native Android project
         run: |
@@ -91,7 +93,6 @@ jobs:
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > app/release-keystore.jks
           ./gradlew assembleRelease --no-daemon \
             -Pandroid.injected.signing.store.file="$PWD/app/release-keystore.jks" \
-            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
           rm -f app/release-keystore.jks
@@ -99,16 +100,16 @@ jobs:
       - name: Collect APK artifacts
         run: |
           mkdir -p release-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/Kimi-AI-Android.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/Chatbot-Android.apk
           if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
-            cp android/app/build/outputs/apk/release/app-release.apk release-apk/Kimi-AI-Android-release.apk
+            cp android/app/build/outputs/apk/release/app-release.apk release-apk/Chatbot-Android-release.apk
           fi
           ls -lh release-apk
 
       - name: Upload downloadable Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Kimi-AI-Android-APK
+          name: Chatbot-Android-APK
           path: release-apk/*.apk
           if-no-files-found: error
           retention-days: 30

@@ -26,7 +26,7 @@ interface PluginCatalogItem {
 const PLUGIN_CATALOG: PluginCatalogItem[] = [
   {
     id: 'kimi-workspace-core',
-    name: 'Kimi Workspace Core',
+    name: 'Chatbot Workspace Core',
     description: 'Persistent threads, files, 3D Make & Slides tools',
     section: 'installed',
     iconBg: 'bg-[#0F766E]',
@@ -437,7 +437,7 @@ export const PluginsPage: React.FC = () => {
                 </p>
                 <p className="text-xs text-[var(--kimi-text-secondary)] leading-relaxed">
                   {activePlugin.name} requires an authorized OAuth / external connector token
-                  before Kimi can read or sync external data.
+                  before Chatbot can read or sync external data.
                 </p>
               </div>
             ) : (
@@ -446,7 +446,7 @@ export const PluginsPage: React.FC = () => {
                   {installedSet.has(activePlugin.id) ? 'Installed & active' : 'Ready to install'}
                 </p>
                 <p className="text-xs text-[var(--kimi-text-secondary)] leading-relaxed">
-                  Runs directly inside your Kimi workspace without third-party keys.
+                  Runs directly inside your Chatbot workspace without third-party keys.
                 </p>
               </div>
             )}

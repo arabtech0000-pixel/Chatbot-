@@ -147,7 +147,7 @@ export const SchedulePage: React.FC = () => {
       <div className="flex-1 min-h-0 overflow-y-auto w-full max-w-2xl mx-auto pb-24 space-y-4">
         {/* Subtle faded caption matching Screenshot 3 */}
         <p className="text-center text-sm sm:text-base font-medium text-[var(--kimi-text-muted)] pt-1">
-          Give ongoing tasks to Kimi
+          Give ongoing tasks to Chatbot
         </p>
 
         {/* Saved Scheduled Tasks */}
@@ -301,7 +301,7 @@ export const SchedulePage: React.FC = () => {
                   htmlFor="schedule-prompt"
                   className="block text-xs font-medium text-[var(--kimi-text-secondary)] mb-1"
                 >
-                  Prompt for Kimi
+                  Prompt for Chatbot
                 </label>
                 <textarea
                   id="schedule-prompt"
@@ -309,7 +309,7 @@ export const SchedulePage: React.FC = () => {
                   required
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
-                  placeholder="What should Kimi prepare when this task runs?"
+                  placeholder="What should Chatbot prepare when this task runs?"
                   className="w-full rounded-xl bg-[var(--kimi-surface-subtle)] border border-[var(--kimi-border-silver)] px-3.5 py-2.5 text-sm text-[var(--kimi-text-primary)] focus:outline-none focus:border-[#268AFF] resize-none"
                 />
               </div>

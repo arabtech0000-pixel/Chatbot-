@@ -56,7 +56,7 @@ export const RemotePage: React.FC = () => {
             Set up Remote
           </h2>
           <p className="text-sm text-[var(--kimi-text-secondary)] max-w-[270px] mx-auto leading-relaxed">
-            Use the power of Kimi desktop while on the go.
+            Use the power of Chatbot desktop while on the go.
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export const RemotePage: React.FC = () => {
               aria-hidden="true"
             />
             <p className="text-[14.5px] leading-snug text-[var(--kimi-text-primary)]">
-              Control Kimi on your desktop computer to build software and do more ambitious work.
+              Control Chatbot on your desktop computer to build software and do more ambitious work.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export const RemotePage: React.FC = () => {
               aria-hidden="true"
             />
             <p className="text-[14.5px] leading-snug text-[var(--kimi-text-primary)]">
-              To get started, sign into the Kimi desktop app with your account ({user.email}).
+              To get started, sign into the Chatbot desktop app with your account ({user.email}).
             </p>
           </div>
         </div>
@@ -147,7 +147,7 @@ export const RemotePage: React.FC = () => {
                 No active desktop host detected yet
               </p>
               <p className="text-xs text-[var(--kimi-text-secondary)] leading-relaxed">
-                Enter this one-time code inside your Tauri Kimi Desktop app signed in as{' '}
+                Enter this one-time code inside your Tauri Chatbot Desktop app signed in as{' '}
                 <span className="text-[var(--kimi-text-primary)] font-medium">{user.email}</span>:
               </p>
               <div className="flex items-center justify-between rounded-xl bg-[var(--kimi-surface-subtle)] border border-[var(--kimi-border-silver)] px-3.5 py-2.5 mt-2">
@@ -199,7 +199,7 @@ export const RemotePage: React.FC = () => {
           <div className="w-full max-w-md rounded-3xl kimi-glass-panel p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-semibold text-[var(--kimi-text-strong)]">
-                Kimi Desktop App
+                Chatbot Desktop App
               </h3>
               <button
                 type="button"
@@ -218,7 +218,7 @@ export const RemotePage: React.FC = () => {
               <p className="text-xs text-[var(--kimi-text-secondary)] leading-relaxed">
                 SMTP mail dispatch is not enabled on this server, so we cannot send an email to{' '}
                 <span className="font-medium text-[var(--kimi-text-primary)]">{user.email}</span>.
-                Copy your workspace URL to open Kimi on desktop or build the Tauri desktop bundle:
+                Copy your workspace URL to open Chatbot on desktop or build the Tauri desktop bundle:
               </p>
               <button
                 type="button"

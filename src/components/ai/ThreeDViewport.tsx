@@ -333,7 +333,7 @@ export const ThreeDViewport: React.FC<ThreeDViewportProps> = ({
       {/* Top-Left Title Badge */}
       <div className="pointer-events-none absolute top-3 left-3 rounded-xl bg-[#101012]/85 border border-white/[0.14] px-3 py-1.5">
         <p className="text-xs font-medium text-[#E8E8E8]">
-          {blueprint ? blueprint.title : 'Kimi 3D Studio Preview'}
+          {blueprint ? blueprint.title : 'Chatbot 3D Studio Preview'}
         </p>
         <p className="text-[11px] text-[#999999] tabular-nums">
           {blueprint ? `${blueprint.parts.length} parts · ${blueprint.styleTag}` : 'Drag to orbit · Scroll to zoom'}

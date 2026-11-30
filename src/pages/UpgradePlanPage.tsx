@@ -5,7 +5,7 @@ import { GlassButton } from '../components/ui/GlassButton';
 import { GlassCard } from '../components/ui/GlassCard';
 
 interface PlanTier {
-  id: 'Free' | 'Kimi Plus' | 'Kimi Pro';
+  id: 'Free' | 'Chatbot Plus' | 'Chatbot Pro';
   name: string;
   price: string;
   cadence: string;
@@ -30,8 +30,8 @@ const PLANS: PlanTier[] = [
     ],
   },
   {
-    id: 'Kimi Plus',
-    name: 'Kimi Plus',
+    id: 'Chatbot Plus',
+    name: 'Chatbot Plus',
     price: '$19',
     cadence: 'per month',
     audience: 'For daily creators & engineers',
@@ -44,14 +44,14 @@ const PLANS: PlanTier[] = [
     ],
   },
   {
-    id: 'Kimi Pro',
-    name: 'Kimi Pro',
+    id: 'Chatbot Pro',
+    name: 'Chatbot Pro',
     price: '$49',
     cadence: 'per month',
     audience: 'For advanced STEM & teams',
     limits: 'Maximum throughput & studio models',
     features: [
-      'Everything in Kimi Plus',
+      'Everything in Chatbot Plus',
       'Access to K2.8 Pro Studio models when billing key enabled',
       'Large multi-document project indexing',
       'Dedicated team export workflows',
@@ -94,9 +94,9 @@ export const UpgradePlanPage: React.FC = () => {
             return (
               <GlassCard
                 key={plan.id}
-                elevated={plan.id === 'Kimi Plus'}
+                elevated={plan.id === 'Chatbot Plus'}
                 className={`p-6 flex flex-col justify-between gap-6 ${
-                  plan.id === 'Kimi Plus' ? 'border-[#268AFF]/45' : ''
+                  plan.id === 'Chatbot Plus' ? 'border-[#268AFF]/45' : ''
                 }`}
               >
                 <div>

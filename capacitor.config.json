@@ -1,6 +1,6 @@
 {
-  "appId": "com.kimi.ai.workspace",
-  "appName": "Kimi AI",
+  "appId": "com.chatbot.ai.workspace",
+  "appName": "Chatbot",
   "webDir": "dist",
   "backgroundColor": "#101010",
   "server": {

@@ -293,7 +293,7 @@ export const LibraryPage: React.FC = () => {
                   ? 'Items you add to Favorites will appear here.'
                   : query.trim()
                     ? 'Try a different filename or clear your filter.'
-                    : 'Images and documents you upload to Kimi appear here.'}
+                    : 'Images and documents you upload to Chatbot appear here.'}
             </p>
             {!libraryShowTrash && tab !== 'favorites' && !query.trim() && (
               <label className="mt-5 inline-flex items-center gap-2 rounded-full kimi-glass-soft px-4 py-2 text-xs font-medium text-[#268AFF] hover:bg-[var(--kimi-surface-hover)] cursor-pointer">

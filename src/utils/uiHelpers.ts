@@ -24,7 +24,7 @@ export const WORKSPACE_PAGE_TITLES: Record<WorkspacePage, string> = {
 export function getWorkspaceTitle(page: WorkspacePage, activeChatTitle?: string, activeProjectName?: string): string {
   if (page === 'chat' && activeChatTitle) return activeChatTitle;
   if (page === 'project-detail' && activeProjectName) return activeProjectName;
-  return WORKSPACE_PAGE_TITLES[page] ?? 'Kimi AI';
+  return WORKSPACE_PAGE_TITLES[page] ?? 'Chatbot';
 }
 
 export function shouldShowModelAndVoiceControls(page: WorkspacePage): boolean {

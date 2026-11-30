@@ -115,7 +115,7 @@ export function formatFileSize(bytes: number): string {
 export function formatChatAsMarkdown(chat: ChatSession): string {
   const header = `# ${chat.title}\n\nModel: ${chat.modelId} · Mode: ${chat.reasoningMode}\nUpdated: ${chat.updatedAt}\n\n---\n\n`;
   const body = chat.messages
-    .map((m) => `### ${m.role === 'user' ? 'User' : 'Kimi AI'}\n\n${m.content}`)
+    .map((m) => `### ${m.role === 'user' ? 'User' : 'Chatbot'}\n\n${m.content}`)
     .join('\n\n---\n\n');
   return header + body;
 }

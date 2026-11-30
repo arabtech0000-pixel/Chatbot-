@@ -62,7 +62,7 @@ export const HelpPage: React.FC = () => {
             <PWAInstallButton compact />
           </div>
           <p className="text-xs text-[var(--kimi-text-secondary)] leading-relaxed">
-            Kimi AI runs as a Progressive Web App with offline shell caching. On Chrome or Edge,
+            Chatbot runs as a Progressive Web App with offline shell caching. On Chrome or Edge,
             click Install App or use your browser address bar install icon. On iOS Safari, tap
             Share and choose Add to Home Screen.
           </p>

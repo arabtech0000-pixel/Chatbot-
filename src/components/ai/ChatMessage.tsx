@@ -65,7 +65,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
   const handleShare = async () => {
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Kimi AI Response', text: message.content });
+        await navigator.share({ title: 'Chatbot Response', text: message.content });
       } else {
         await navigator.clipboard.writeText(message.content);
         showToast('Response copied for sharing');

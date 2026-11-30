@@ -131,40 +131,197 @@ html.light .kimi-sidebar-surface {
   border-right: 1px solid rgba(20, 24, 34, 0.1);
 }
 
-/* AI Orb Gentle Floating & Breathing */
-@keyframes orbFloat {
+/* Animated Chatbot Mascot Floating, Waving Bye-Bye & Playful Reactions */
+@keyframes botFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes botSpeak {
   0%,
   100% {
     transform: translateY(0px) scale(1);
   }
   50% {
-    transform: translateY(-5px) scale(1.015);
+    transform: translateY(-7px) scale(1.03);
   }
 }
 
-@keyframes orbSpeak {
+@keyframes botExcited {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) rotate(-4deg) scale(1.06);
+  }
+  55% {
+    transform: translateY(-4px) rotate(4deg) scale(1.04);
+  }
+  80% {
+    transform: translateY(-8px) rotate(-2deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes botShadow {
   0%,
   100% {
-    transform: scale(1);
-    box-shadow: 0 0 28px rgba(38, 138, 255, 0.45), 0 0 64px rgba(38, 138, 255, 0.22);
+    transform: scaleX(1);
+    opacity: 0.72;
   }
   50% {
-    transform: scale(1.07);
-    box-shadow: 0 0 40px rgba(38, 138, 255, 0.72), 0 0 88px rgba(38, 138, 255, 0.36);
+    transform: scaleX(0.84);
+    opacity: 0.45;
   }
 }
 
-.animate-orb-float {
-  animation: orbFloat 4.8s ease-in-out infinite;
+@keyframes botWave {
+  0%,
+  12%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-16deg);
+  }
+  32% {
+    transform: rotate(14deg);
+  }
+  42% {
+    transform: rotate(-16deg);
+  }
+  52% {
+    transform: rotate(12deg);
+  }
+  62% {
+    transform: rotate(-8deg);
+  }
+  72% {
+    transform: rotate(0deg);
+  }
 }
 
-.animate-orb-speak {
-  animation: orbSpeak 1.4s ease-in-out infinite;
+@keyframes botWaveFast {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes botLeftArm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes botHeadPlay {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-3.5deg);
+  }
+  70% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes botAntenna {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-7deg);
+  }
+  70% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes botBlink {
+  0%,
+  44%,
+  49%,
+  92%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  46.5%,
+  94% {
+    transform: scaleY(0.14);
+  }
+}
+
+.animate-bot-float {
+  animation: botFloat 3.6s ease-in-out infinite;
+}
+
+.animate-bot-speak {
+  animation: botSpeak 1.3s ease-in-out infinite;
+}
+
+.animate-bot-excited {
+  animation: botExcited 0.85s ease-in-out 2;
+}
+
+.animate-bot-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: botShadow 3.6s ease-in-out infinite;
+}
+
+.animate-bot-wave {
+  animation: botWave 3.2s ease-in-out infinite;
+}
+
+.animate-bot-wave-fast {
+  animation: botWaveFast 0.42s ease-in-out infinite;
+}
+
+.animate-bot-left-arm {
+  animation: botLeftArm 3.6s ease-in-out infinite;
+}
+
+.animate-bot-head {
+  animation: botHeadPlay 4.4s ease-in-out infinite;
+}
+
+.animate-bot-antenna {
+  animation: botAntenna 2.8s ease-in-out infinite;
+}
+
+.animate-bot-blink {
+  animation: botBlink 4.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-orb-float,
-  .animate-orb-speak {
+  .animate-bot-float,
+  .animate-bot-speak,
+  .animate-bot-excited,
+  .animate-bot-shadow,
+  .animate-bot-wave,
+  .animate-bot-wave-fast,
+  .animate-bot-left-arm,
+  .animate-bot-head,
+  .animate-bot-antenna,
+  .animate-bot-blink {
     animation: none;
   }
 }

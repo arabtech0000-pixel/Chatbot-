@@ -214,7 +214,7 @@ export async function* streamChatCompletion(params: {
   }));
 
   const defaultSystem =
-    'You are Kimi, a precise, thoughtful AI assistant inside a cross-platform dark glassmorphism workspace. Format structured answers clearly with Markdown headings, concise lists, tables, and fenced code blocks where useful.';
+    'You are Chatbot, a precise, thoughtful AI assistant inside a cross-platform dark glassmorphism workspace. Format structured answers clearly with Markdown headings, concise lists, tables, and fenced code blocks where useful.';
 
   const config: Record<string, unknown> = {
     systemInstruction: params.systemInstruction

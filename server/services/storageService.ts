@@ -22,7 +22,7 @@ function createInitialStore(): AppBootstrapData {
     chats: [
       {
         id: 'chat_welcome_guide',
-        title: 'Kimi AI Workspace Capabilities',
+        title: 'Chatbot Workspace Capabilities',
         modelId: 'k2-8-preview-high',
         reasoningMode: 'high',
         projectId: null,
@@ -32,7 +32,7 @@ function createInitialStore(): AppBootstrapData {
           {
             id: 'msg_seed_1',
             role: 'user',
-            content: 'Summarize what we can build together inside this Kimi workspace.',
+            content: 'Summarize what we can build together inside this Chatbot workspace.',
             createdAt: now,
           },
           {
@@ -41,7 +41,7 @@ function createInitialStore(): AppBootstrapData {
             modelId: 'k2-8-preview-high',
             reasoningMode: 'high',
             content:
-              'Here is how your **Kimi AI** workspace is structured:\n\n' +
+              'Here is how your **Chatbot** workspace is structured:\n\n' +
               '| Workspace | Core Capability | Output |\n' +
               '| :--- | :--- | :--- |\n' +
               '| **Chats** | Multi-turn reasoning, code blocks, and file analysis | Markdown & copyable responses |\n' +
@@ -126,7 +126,7 @@ function createInitialStore(): AppBootstrapData {
       installedPluginIds: ['kimi-workspace-core'],
       remote: {
         paired: false,
-        deviceName: 'Kimi Desktop Companion',
+        deviceName: 'Chatbot Desktop Companion',
       },
       libraryFolders: [],
       trashedFileIds: [],
