@@ -102,6 +102,7 @@ export default defineConfig(() => {
       },
     ],
     build: {
+      target: ['es2020', 'chrome90', 'safari15'],
       rollupOptions: {
         output: {
           manualChunks(id) {

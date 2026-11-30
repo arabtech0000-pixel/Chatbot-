@@ -12,12 +12,18 @@ import type {
   WorkspaceExtras,
 } from '../types/app';
 
+import {
+  isEventStreamContentType,
+  isJsonContentType,
+  isValidBootstrapPayload,
+} from '../utils/apiValidation';
 import { buildApiUrl } from '../utils/uiHelpers';
 
 const CACHE_KEY = 'kimi_ai_offline_cache_v1';
 
 export function saveOfflineCache(data: AppBootstrapData) {
   try {
+    if (!isValidBootstrapPayload(data)) return;
     localStorage.setItem(CACHE_KEY, JSON.stringify(data));
   } catch {
     // Ignore storage quota errors
@@ -27,7 +33,9 @@ export function saveOfflineCache(data: AppBootstrapData) {
 export function loadOfflineCache(): AppBootstrapData | null {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
-    return raw ? (JSON.parse(raw) as AppBootstrapData) : null;
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    return isValidBootstrapPayload(parsed) ? parsed : null;
   } catch {
     return null;
   }
@@ -42,9 +50,24 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
     headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
     ...init,
   });
-  const data = (await res.json().catch(() => ({}))) as T & { error?: string };
+  const contentType = res.headers.get('content-type');
+  if (!isJsonContentType(contentType)) {
+    throw new Error(
+      res.ok
+        ? 'Backend API returned non-JSON response (standalone/offline mode).'
+        : `Request failed (${res.status})`
+    );
+  }
+
+  let data: (T & { error?: string }) | undefined;
+  try {
+    data = (await res.json()) as T & { error?: string };
+  } catch {
+    throw new Error(`Invalid JSON response (${res.status})`);
+  }
+
   if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`);
+    throw new Error(data?.error || `Request failed (${res.status})`);
   }
   return data;
 }
@@ -186,6 +209,12 @@ export const apiClient = {
         if (!res.ok || !res.body) {
           const errData = (await res.json().catch(() => ({}))) as { error?: string };
           throw new Error(errData.error || `AI request failed (${res.status})`);
+        }
+
+        if (!isEventStreamContentType(res.headers.get('content-type'))) {
+          throw new Error(
+            'AI backend server is unreachable from this standalone build. Configure VITE_API_BASE_URL or connect to the hosted server.'
+          );
         }
 
         const reader = res.body.getReader();

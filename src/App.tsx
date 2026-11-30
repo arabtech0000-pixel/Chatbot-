@@ -6,6 +6,7 @@ import { VoiceInterface } from './components/ai/VoiceInterface';
 import { CreateProjectModal } from './components/modals/CreateProjectModal';
 import { SearchModal } from './components/modals/SearchModal';
 import { GlassButton } from './components/ui/GlassButton';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { OfflineIndicator } from './components/ui/OfflineIndicator';
 import { ChatPage } from './pages/ChatPage';
 import { ChatsHistoryPage } from './pages/ChatsHistoryPage';
@@ -143,8 +144,10 @@ const WorkspaceRouter: React.FC = () => {
 
 export default function App() {
   return (
-    <AppProvider>
-      <WorkspaceRouter />
-    </AppProvider>
+    <ErrorBoundary>
+      <AppProvider>
+        <WorkspaceRouter />
+      </AppProvider>
+    </ErrorBoundary>
   );
 }

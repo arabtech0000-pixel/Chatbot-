@@ -33,6 +33,7 @@ import {
   sortChatsWithPinned,
 } from '../utils/chatHelpers';
 import { playGeminiSpeech } from '../utils/speechPlayer';
+import { isValidAIStatusPayload, isValidBootstrapPayload } from '../utils/apiValidation';
 import { getFontFamilyCss, getRootFontSizePx } from '../utils/uiHelpers';
 import type {
   AIModelOption,
@@ -67,6 +68,42 @@ const DEFAULT_MODELS: AIModelOption[] = [
     requiresPaidKey: false,
     connected: false,
     providerModel: 'gemini-4-hydrogen',
+  },
+  {
+    id: 'k2-8-fast-lite',
+    displayName: 'Instant',
+    shortLabel: 'Instant',
+    description: 'Fast chat, quick replies',
+    capabilities: ['Low Latency', 'Summarization', 'Quick Q&A'],
+    modes: ['instant'],
+    defaultMode: 'instant',
+    requiresPaidKey: false,
+    connected: false,
+    providerModel: 'gemini-3.1-flash-lite',
+  },
+  {
+    id: 'k2-8-research',
+    displayName: 'K3',
+    shortLabel: 'K3 Research',
+    description: 'Extended reasoning paired with live web search grounding',
+    capabilities: ['Live Search', 'Deep Synthesis', 'Citations'],
+    modes: ['balanced', 'high', 'deep'],
+    defaultMode: 'high',
+    requiresPaidKey: false,
+    connected: false,
+    providerModel: 'gemini-4-hydrogen',
+  },
+  {
+    id: 'k2-8-pro-neon',
+    displayName: 'K3.1 Pro',
+    shortLabel: 'K3.1 Pro',
+    description: 'Complex tasks and professional work, all-around flagship',
+    capabilities: ['Paid Tier Only', 'Complex STEM', 'Architecture'],
+    modes: ['balanced', 'high', 'deep'],
+    defaultMode: 'high',
+    requiresPaidKey: true,
+    connected: false,
+    providerModel: 'gemini-4-neon',
   },
 ];
 
@@ -350,41 +387,48 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
 
       try {
-        const [bootstrap, status] = await Promise.all([
+        const [bootstrapRes, statusRes] = await Promise.allSettled([
           apiClient.getBootstrap(),
           apiClient.getAIStatus(),
         ]);
         if (!active) return;
-        setChats(bootstrap.chats);
-        setProjects(bootstrap.projects);
-        setFiles(bootstrap.files);
-        setCreations3D(bootstrap.creations3D);
-        setSlideDecks(bootstrap.slideDecks);
-        setUser(bootstrap.user);
-        setPreferences({
-          ...DEFAULT_PREFERENCES,
-          ...bootstrap.preferences,
-          voice: {
-            ...DEFAULT_PREFERENCES.voice,
-            ...bootstrap.preferences?.voice,
-          },
-        });
-        if (bootstrap.extras) {
-          setExtras({
-            favorites: bootstrap.extras.favorites ?? DEFAULT_EXTRAS.favorites,
-            scheduledTasks: bootstrap.extras.scheduledTasks ?? DEFAULT_EXTRAS.scheduledTasks,
-            installedPluginIds: bootstrap.extras.installedPluginIds ?? DEFAULT_EXTRAS.installedPluginIds,
-            remote: { ...DEFAULT_EXTRAS.remote, ...(bootstrap.extras.remote ?? {}) },
-            libraryFolders: bootstrap.extras.libraryFolders ?? [],
-            trashedFileIds: bootstrap.extras.trashedFileIds ?? [],
+
+        if (bootstrapRes.status === 'fulfilled' && isValidBootstrapPayload(bootstrapRes.value)) {
+          const bootstrap = bootstrapRes.value;
+          setChats(bootstrap.chats);
+          setProjects(bootstrap.projects);
+          setFiles(bootstrap.files);
+          setCreations3D(bootstrap.creations3D);
+          setSlideDecks(bootstrap.slideDecks);
+          setUser(bootstrap.user);
+          setPreferences({
+            ...DEFAULT_PREFERENCES,
+            ...bootstrap.preferences,
+            voice: {
+              ...DEFAULT_PREFERENCES.voice,
+              ...bootstrap.preferences?.voice,
+            },
           });
+          if (bootstrap.extras) {
+            setExtras({
+              favorites: bootstrap.extras.favorites ?? DEFAULT_EXTRAS.favorites,
+              scheduledTasks: bootstrap.extras.scheduledTasks ?? DEFAULT_EXTRAS.scheduledTasks,
+              installedPluginIds: bootstrap.extras.installedPluginIds ?? DEFAULT_EXTRAS.installedPluginIds,
+              remote: { ...DEFAULT_EXTRAS.remote, ...(bootstrap.extras.remote ?? {}) },
+              libraryFolders: bootstrap.extras.libraryFolders ?? [],
+              trashedFileIds: bootstrap.extras.trashedFileIds ?? [],
+            });
+          }
+          setActiveModelId(bootstrap.preferences.defaultModelId || 'k2-8-fast-lite');
+          setReasoningMode(bootstrap.preferences.defaultReasoningMode || 'instant');
+          saveOfflineCache(bootstrap);
         }
-        setActiveModelId(bootstrap.preferences.defaultModelId || 'k2-8-fast-lite');
-        setReasoningMode(bootstrap.preferences.defaultReasoningMode || 'instant');
-        setAiStatus(status);
-        saveOfflineCache(bootstrap);
+
+        if (statusRes.status === 'fulfilled' && isValidAIStatusPayload(statusRes.value)) {
+          setAiStatus(statusRes.value);
+        }
       } catch {
-        // Offline or server unavailable; cached data remains active
+        // Offline or server unavailable; cached/default data remains active
       } finally {
         if (active) setIsBootstrapping(false);
       }
@@ -540,16 +584,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const activeModel = useMemo(() => {
+    const models = Array.isArray(aiStatus?.models) && aiStatus.models.length > 0
+      ? aiStatus.models
+      : DEFAULT_MODELS;
     return (
-      aiStatus.models.find((m) => m.id === activeModelId) ??
-      aiStatus.models[0] ??
+      models.find((m) => m.id === activeModelId) ??
+      models[0] ??
       DEFAULT_MODELS[0]
     );
-  }, [aiStatus.models, activeModelId]);
+  }, [aiStatus?.models, activeModelId]);
 
   const setModelAndMode = useCallback(
     (modelId: string, mode?: ReasoningMode) => {
-      const target = aiStatus.models.find((m) => m.id === modelId);
+      const models = Array.isArray(aiStatus?.models) ? aiStatus.models : DEFAULT_MODELS;
+      const target = models.find((m) => m.id === modelId);
       setActiveModelId(modelId);
       const nextMode = mode ?? target?.defaultMode ?? 'high';
       setReasoningMode(nextMode);
@@ -557,16 +605,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         .updatePreferences({ defaultModelId: modelId, defaultReasoningMode: nextMode })
         .catch(() => {});
     },
-    [aiStatus.models]
+    [aiStatus?.models]
   );
 
   const activeChat = useMemo(
-    () => chats.find((c) => c.id === activeChatId) ?? null,
+    () => (Array.isArray(chats) ? chats.find((c) => c.id === activeChatId) ?? null : null),
     [chats, activeChatId]
   );
 
   const activeProject = useMemo(
-    () => projects.find((p) => p.id === activeProjectId) ?? null,
+    () => (Array.isArray(projects) ? projects.find((p) => p.id === activeProjectId) ?? null : null),
     [projects, activeProjectId]
   );
 
