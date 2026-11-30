@@ -1,10 +1,6 @@
-name: Build Android APK
+name: Build Android APK (Manual)
 
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
   workflow_dispatch:
     inputs:
       api_base_url:
@@ -16,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: android-apk-${{ github.ref }}
+  group: android-apk-manual-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -42,7 +38,10 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platforms;android-35 build-tools;35.0.0 platform-tools'
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
       - name: Install Node dependencies
         run: npm install --legacy-peer-deps
