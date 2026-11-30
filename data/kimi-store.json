@@ -1,0 +1,140 @@
+{
+  "chats": [
+    {
+      "id": "chat_1795933061696",
+      "title": "Hlo",
+      "modelId": "k2-8-preview-high",
+      "reasoningMode": "high",
+      "projectId": null,
+      "createdAt": "2026-11-29T06:17:41.692Z",
+      "updatedAt": "2026-11-29T06:19:22.524Z",
+      "messages": [
+        {
+          "id": "msg_1795933061696_u",
+          "role": "user",
+          "content": "Hlo",
+          "createdAt": "2026-11-29T06:17:41.692Z"
+        },
+        {
+          "id": "msg_1795933061696_a",
+          "role": "assistant",
+          "content": "Hello! How can I help you today?",
+          "createdAt": "2026-11-29T06:17:41.692Z",
+          "modelId": "k2-8-preview-high",
+          "reasoningMode": "high"
+        },
+        {
+          "id": "msg_1795933147241_u",
+          "role": "user",
+          "content": "How are u",
+          "createdAt": "2026-11-29T06:19:07.237Z"
+        },
+        {
+          "id": "msg_1795933147241_a",
+          "role": "assistant",
+          "content": "",
+          "createdAt": "2026-11-29T06:19:07.237Z",
+          "modelId": "k2-8-preview-high",
+          "reasoningMode": "high",
+          "stopped": false,
+          "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+        }
+      ]
+    },
+    {
+      "id": "chat_welcome_guide",
+      "title": "Kimi AI Workspace Capabilities",
+      "modelId": "k2-8-preview-high",
+      "reasoningMode": "high",
+      "projectId": null,
+      "createdAt": "2026-11-29T06:01:09.019Z",
+      "updatedAt": "2026-11-29T06:01:09.019Z",
+      "messages": [
+        {
+          "id": "msg_seed_1",
+          "role": "user",
+          "content": "Summarize what we can build together inside this Kimi workspace.",
+          "createdAt": "2026-11-29T06:01:09.019Z"
+        },
+        {
+          "id": "msg_seed_2",
+          "role": "assistant",
+          "modelId": "k2-8-preview-high",
+          "reasoningMode": "high",
+          "content": "Here is how your **Kimi AI** workspace is structured:\n\n| Workspace | Core Capability | Output |\n| :--- | :--- | :--- |\n| **Chats** | Multi-turn reasoning, code blocks, and file analysis | Markdown & copyable responses |\n| **Projects** | Dedicated knowledge spaces with custom instructions | Organized project threads |\n| **3D Make** | Procedural 3D architectural & product blueprints | Interactive Three.js studio & `.obj` export |\n| **Slides** | Structured presentation decks with speaker notes | Editable deck preview & Markdown/HTML export |\n\nSelect **New Chat** or type in the composer below to start a live conversation.",
+          "createdAt": "2026-11-29T06:01:09.019Z"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_product_design",
+      "name": "Kimi Glass Design System",
+      "description": "Cross-platform mobile and desktop glassmorphism architecture notes and component specs.",
+      "instructions": "Provide concise, production-oriented UI engineering guidance using React and TypeScript.",
+      "createdAt": "2026-11-29T06:01:09.019Z",
+      "updatedAt": "2026-11-29T06:01:09.019Z"
+    }
+  ],
+  "files": [
+    {
+      "id": "file_design_tokens",
+      "name": "kimi-design-tokens.json",
+      "mimeType": "application/json",
+      "size": 412,
+      "textContent": "{\n  \"background\": \"#101010\",\n  \"secondary\": \"#141414\",\n  \"accentBlue\": \"#268AFF\",\n  \"glassSurface\": \"rgba(255,255,255,0.055)\",\n  \"borderSilver\": \"rgba(220,220,220,0.25)\"\n}",
+      "createdAt": "2026-11-29T06:01:09.019Z",
+      "source": "upload"
+    }
+  ],
+  "creations3D": [],
+  "slideDecks": [],
+  "user": {
+    "name": "Ashiraf Ashes",
+    "email": "arabtech0000@gmail.com",
+    "avatarInitials": "AA",
+    "subscriptionPlan": "Free",
+    "subscriptionStatus": "Active Free Tier · Upgrade not configured"
+  },
+  "preferences": {
+    "language": "English (US)",
+    "themeMode": "dark",
+    "fontFamily": "DM Sans",
+    "fontSize": "md",
+    "appearance": "Obsidian Glass",
+    "notifications": {
+      "desktopAlerts": true,
+      "soundEffects": false,
+      "productUpdates": true
+    },
+    "voice": {
+      "autoSpeakReplies": false,
+      "speechRate": 1,
+      "preferredVoice": "Zephyr",
+      "openingGreeting": true,
+      "voiceInterrupt": false,
+      "keyboardInput": true
+    },
+    "privacy": {
+      "saveHistory": true,
+      "improveModel": false
+    },
+    "defaultModelId": "k2-8-fast-lite",
+    "defaultReasoningMode": "instant"
+  },
+  "extras": {
+    "favorites": [],
+    "scheduledTasks": [],
+    "installedPluginIds": [
+      "kimi-workspace-core"
+    ],
+    "remote": {
+      "paired": false,
+      "deviceName": "Kimi Desktop Companion",
+      "pairingCode": ""
+    },
+    "libraryFolders": [],
+    "trashedFileIds": []
+  }
+}

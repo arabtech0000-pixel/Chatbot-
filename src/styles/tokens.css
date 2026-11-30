@@ -1,0 +1,53 @@
+:root,
+html.dark {
+  --kimi-bg-main: #101010;
+  --kimi-bg-secondary: #141414;
+  --kimi-bg-elevated: #18181b;
+  --kimi-bg-drawer: #131315;
+  --kimi-text-primary: #e8e8e8;
+  --kimi-text-strong: #ffffff;
+  --kimi-text-secondary: #999999;
+  --kimi-text-muted: #727278;
+  --kimi-accent-blue: #268aff;
+  --kimi-accent-blue-soft: rgba(38, 138, 255, 0.16);
+  --kimi-border-silver: rgba(220, 220, 220, 0.25);
+  --kimi-border-subtle: rgba(220, 220, 220, 0.12);
+  --kimi-border-hairline: rgba(255, 255, 255, 0.08);
+  --kimi-surface-subtle: rgba(255, 255, 255, 0.05);
+  --kimi-surface-hover: rgba(255, 255, 255, 0.1);
+  --kimi-glass-surface: rgba(255, 255, 255, 0.055);
+  --kimi-glass-surface-hover: rgba(255, 255, 255, 0.09);
+  --kimi-glass-surface-strong: rgba(24, 24, 28, 0.78);
+  --kimi-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --kimi-shadow-glass: 0 12px 36px rgba(0, 0, 0, 0.55);
+  --kimi-code-bg: #0b0b0d;
+  --kimi-blur: 22px;
+  --kimi-root-size: 16px;
+  --kimi-font-sans: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --kimi-font-body: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --kimi-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html.light {
+  --kimi-bg-main: #f3f5f8;
+  --kimi-bg-secondary: #ffffff;
+  --kimi-bg-elevated: #ffffff;
+  --kimi-bg-drawer: #fafbfd;
+  --kimi-text-primary: #14161b;
+  --kimi-text-strong: #0a0c10;
+  --kimi-text-secondary: #525866;
+  --kimi-text-muted: #6c7280;
+  --kimi-accent-blue: #1a78f0;
+  --kimi-accent-blue-soft: rgba(26, 120, 240, 0.12);
+  --kimi-border-silver: rgba(20, 24, 34, 0.16);
+  --kimi-border-subtle: rgba(20, 24, 34, 0.1);
+  --kimi-border-hairline: rgba(20, 24, 34, 0.09);
+  --kimi-surface-subtle: rgba(20, 24, 34, 0.045);
+  --kimi-surface-hover: rgba(20, 24, 34, 0.085);
+  --kimi-glass-surface: rgba(255, 255, 255, 0.78);
+  --kimi-glass-surface-hover: rgba(255, 255, 255, 0.94);
+  --kimi-glass-surface-strong: rgba(255, 255, 255, 0.94);
+  --kimi-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --kimi-shadow-glass: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --kimi-code-bg: #14171f;
+}

@@ -1,0 +1,27 @@
+{
+  "appId": "com.kimi.ai.workspace",
+  "appName": "Kimi AI",
+  "webDir": "dist",
+  "backgroundColor": "#101010",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#101010",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#101010"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 450,
+      "backgroundColor": "#101010",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Kimi AI",
+  "description": "Cross-platform dark glassmorphism AI assistant workspace for conversations, projects, 3D creation, presentations, and voice.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
